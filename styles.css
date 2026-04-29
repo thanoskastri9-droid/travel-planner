@@ -1,0 +1,280 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: #f5f7fa;
+}
+
+.controls {
+  margin-bottom: 15px;
+}
+
+#planner {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+}
+
+.day-column {
+  min-width: 260px;
+  background: white;
+  padding: 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.day-title {
+  font-weight: bold;
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 15px;
+}
+
+.remove-day {
+  border: none;
+  background: none;
+  color: #c00;
+  cursor: pointer;
+}
+
+.add-activity {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* =========================
+   VERTICAL TIMELINE
+========================= */
+
+.activities {
+  position: relative;
+  padding-left: 40px;
+}
+
+.activities::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #d9dee5;
+}
+
+/* Activity Node */
+
+.activity-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 20px;
+  background: #fafafa;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.activity-row:hover {
+  transform: translateY(-2px);
+}
+
+/* Timeline Dot */
+
+.activity-row::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 16px;
+  width: 14px;
+  height: 14px;
+  background: #1976d2;
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 3px #d9dee5;
+}
+
+/* Inputs */
+
+select {
+  width: 55px;
+}
+
+.place {
+  flex-grow: 1;
+  min-width: 70px;
+}
+
+.time-select {
+  width: 70px;
+  padding: 4px;
+  border: 1px solid #ccc;
+  background: white;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  font-size: 0.85rem;
+  border-radius: 4px;
+}
+
+.remove-activity {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: #888;
+}
+
+.remove-activity:hover {
+  color: red;
+}
+
+/* =========================
+   DURATION BLOCK
+========================= */
+
+.duration-block {
+  position: relative;
+  margin: -10px 0 15px 0;
+  padding-left: 40px;
+  font-size: 13px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.duration-block.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.duration-block.travel {
+  color: #1976d2;
+  font-weight: 500;
+}
+
+.duration-block.stay {
+  color: #2e7d32;
+  font-weight: 500;
+}
+
+/* =========================
+   TIME DROPDOWN
+========================= */
+
+.time-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 80px;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid #ccc;
+  background: white;
+  z-index: 1000;
+}
+
+.time-option {
+  padding: 4px;
+  cursor: pointer;
+}
+
+.time-option:hover {
+  background: #f0f0f0;
+}
+
+.stay-duration {
+  background: #e8f5e9;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* =========================
+   COLOR CODING
+========================= */
+
+/* LEFT ACCENT BAR */
+.activity-row {
+  border-left: 4px solid transparent;
+}
+
+/* DEP */
+.type-DEP {
+  border-left-color: #1976d2;
+}
+
+.type-DEP::before {
+  background: #1976d2;
+}
+
+/* STOP */
+.type-STOP {
+  border-left-color: #f57c00;
+}
+
+.type-STOP::before {
+  background: #f57c00;
+}
+
+/* O/N */
+.type-ON {
+  border-left-color: #7b1fa2;
+}
+
+.type-ON::before {
+  background: #7b1fa2;
+}
+.time-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 12px;
+  min-width: 70px;
+}
+
+.arrival-time {
+  color: #1e88e5;
+  font-weight: 600;
+}
+
+.departure-time {
+  color: #e53935;
+  font-weight: 600;
+}
+
+.stay-duration {
+  color: #43a047;
+  cursor: pointer;
+}
+
+.time-dropdown {
+  position: absolute;
+  z-index: 9999;
+  background: white;
+  border: 1px solid #ccc;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.time-wrapper {
+  position: relative; /* parent must be relative for absolute dropdown */
+}
+
+.stop-time-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 5px 0;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
